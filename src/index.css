@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Red Hat Text', sans-serif;
+    background-color: hsl(235, 16%, 14%);
+    min-height: 100vh;
+    margin: 0;
+  }
+}
+
+@layer components {
+  .flip-notch-left {
+    position: absolute;
+    left: -12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: hsl(234, 17%, 12%);
+    z-index: 10;
+  }
+
+  .flip-notch-right {
+    position: absolute;
+    right: -12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: hsl(234, 17%, 12%);
+    z-index: 10;
+  }
+}
+
+@keyframes flipDown {
+  0%   { transform: rotateX(0deg);   opacity: 1; }
+  49%  { transform: rotateX(-90deg); opacity: 0; }
+  50%  { transform: rotateX(90deg);  opacity: 0; }
+  100% { transform: rotateX(0deg);   opacity: 1; }
+}
+
+.flip-animate {
+  animation: flipDown 0.5s ease-in-out;
+}
